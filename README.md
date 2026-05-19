@@ -1,32 +1,50 @@
 # Neon Endless Runner
 
-A beginner-friendly endless runner with lane movement, jumping, sliding, coins, power-ups, slower 20-second speed increases, a top-3 score chart with player names, and generated cyberpunk synth music.
+Neon Endless Runner is a cyberpunk endless runner game built with HTML Canvas and JavaScript. The player switches lanes, jumps over spikes, slides under lasers, collects coins, uses power-ups, and competes for a global top 3 leaderboard.
 
-## Play Instantly
+## Play
 
-Open `index.html` in your browser. This is the easiest version to share publicly because it has no install step.
+Open `index.html` in a browser.
 
-The browser version saves the player name and top 3 scores in that browser by default. It can also use a Supabase database for a global top-3 leaderboard.
+## Features
 
-## Make It Public
+- Cyberpunk neon visuals
+- Generated synth music with Web Audio
+- Three-lane movement
+- Jump, slide, and lane switching
+- Obstacles: spikes, lasers, walls, and barriers
+- Coins and score system
+- Power-ups: magnet, shield, and double coins
+- Speed increases slightly every 20 seconds
+- Player name system
+- Global leaderboard support with Supabase
 
-Use any static website host:
+## Controls
 
-- GitHub Pages: upload this folder to a GitHub repo, then enable Pages for the repo.
-- Netlify: drag this folder into Netlify Drop.
-- itch.io: create an HTML game project and upload this folder as a zip.
+- `A` / `Left Arrow`: move left
+- `D` / `Right Arrow`: move right
+- `W` / `Up Arrow` / `Space`: jump
+- `S` / `Down Arrow`: slide
+- `P`: pause
+- `Start New Game`: enter a new player name
+- `Same Game`: keep the saved player name
 
-After hosting, anyone with the link can play.
+## Obstacles
 
-## Global Leaderboard Database
+- Jump over red spikes.
+- Slide under pink laser beams.
+- Move lanes to avoid walls and barriers.
+- Collect coins and power-ups by touching them.
 
-Use Supabase for the shared top-3 scores:
+## Global Leaderboard
 
-1. Create a free Supabase project.
+The game can save scores to Supabase.
+
+1. Create a Supabase project.
 2. Open the Supabase SQL Editor.
-3. Run the SQL from `supabase-setup.sql`.
-4. In Supabase, copy your Project URL and anon public key.
-5. Open `index.html` and fill these values:
+3. Run the SQL inside `supabase-setup.sql`.
+4. Copy your Supabase Project URL and anon public key.
+5. Add them to `index.html`:
 
 ```js
 const databaseConfig = {
@@ -36,40 +54,32 @@ const databaseConfig = {
 };
 ```
 
-Once those two values are filled in, every hosted copy of the game uses the same global top-3 score chart.
+Only use the anon public key. Do not use the service role key.
 
-## Run The Python Version
+## Deploy
 
-```powershell
-py -3.13 -m pip install -r requirements.txt
-py -3.13 endless_runner.py
-```
+You can host the game on any static hosting service.
 
-Pygame currently installs cleanly here with Python 3.13. Python 3.14 tried to build Pygame from source on this machine, so use `py -3.13` for the Python version.
+Recommended options:
 
-## Controls
+- Netlify
+- GitHub Pages
+- itch.io
 
-- `A` / `Left Arrow`: move left
-- `D` / `Right Arrow`: move right
-- `W` / `Up Arrow` / `Space`: jump
-- `S` / `Down Arrow` / `Left Ctrl`: slide
-- `Start New Game`: enter a new name, then play
-- `Same Game`: keep the saved name and play
-- `Enter` / `Space`: start with the saved name from the start/game-over screen
-- `N`: enter a new name from the start/game-over screen
-- `R` / `Space` / `Enter`: restart after game over
-- `P`: pause
-- `Esc` / `Q`: quit
+For Netlify, upload `index.html` or the included upload zip. Once deployed, anyone with the link can play.
 
-## Features
+## Files
 
-- Auto-running player
-- Three-lane movement
-- Jump and slide actions
-- Obstacles: barriers, spikes, lasers, and walls
-- Coins with score bonus
-- Power-ups: magnet, shield, and double coins
-- Speed increases slightly every 20 seconds
-- Start and game-over screens with a top-3 score chart
-- Built-in cyberpunk music made with Web Audio, no extra audio file needed
-- Infinite map illusion by continuously spawning new segments and removing old objects
+- `index.html`: main browser game
+- `supabase-setup.sql`: database table and security setup
+- `README.md`: project documentation
+
+## Tech Stack
+
+- HTML
+- CSS
+- JavaScript
+- Canvas API
+- Web Audio API
+- Supabase REST API
+
